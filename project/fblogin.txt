@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport meta tag is essential for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook - log in or sign up</title>
+    
+    <style>
+        /* Import the Inter font (as per modern design standards) */
+        @import url('https://fonts.googleapis.com/css?family=Inter:400,700&display=swap');
+
+        /* Reset and base styles */
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #f0f2f5;
+            /* Use flexbox to center the content */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Main container for the two-column layout */
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        /* Left side content (branding) */
+        .left-content {
+            flex: 1;
+            padding-right: 48px;
+            /* We hide the logo on very small screens for a cleaner look */
+        }
+
+        .logo {
+            /* Using the official Facebook SVG logo */
+            width: 300px;
+            /* The logo has some built-in spacing, this negative margin helps align it */
+            margin-left: -28px;
+        }
+
+        .tagline {
+            font-size: 28px;
+            line-height: 1.3;
+            color: #1c1e21;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        /* Right side content (login form) */
+        .right-content {
+            /* Don't grow, shrink if needed, with a base width of 400px */
+            flex: 0 1 400px;
+        }
+
+        .login-card {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px; /* Rounded corners */
+            /* This shadow is the one Facebook uses */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px; /* Adds spacing between form elements */
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 17px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+        }
+
+        /* Style for when an input is focused */
+        .login-form input:focus {
+            outline: none;
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px #e7f3ff; /* Facebook's blue focus ring */
+        }
+
+        /* Base button style */
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 14px 16px;
+            font-weight: 700;
+            font-size: 17px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-login {
+            background-color: #1877f2; /* Facebook Blue */
+            color: white;
+            font-size: 20px;
+        }
+
+        .btn-login:hover {
+            background-color: #166fe5;
+        }
+
+        .forgot-link {
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 4px; /* A bit of space from the button */
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #dddfe2;
+            margin: 20px 0; /* Space above and below the line */
+        }
+
+        .btn-create {
+            background-color: #42b72a; /* Facebook Green */
+            color: white;
+            /* Make it a bit smaller than the login button */
+            padding: 14px 18px; 
+        }
+
+        .btn-create:hover {
+            background-color: #36a420;
+        }
+        
+        /* Small text below the card */
+        .create-page-link {
+            margin-top: 28px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .create-page-link a {
+            color: #1c1e21;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .create-page-link a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* --- Responsive Design --- */
+        /* This media query applies styles for screens 900px wide or less */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column; /* Stack columns vertically */
+            }
+
+            .left-content {
+                padding-right: 0;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .logo {
+                margin: 0 auto; /* Center the logo */
+            }
+
+            .tagline {
+                font-size: 22px; /* Make text smaller on mobile */
+            }
+            
+            .right-content {
+                flex-basis: 100%; /* Allow it to take full width */
+                max-width: 400px;
+            }
+        }
+        
+        /* On very small screens, hide the tagline */
+        @media (max-width: 480px) {
+            .tagline {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Main container for the two-column layout -->
+    <div class="container">
+
+        <!-- Left Column: Branding -->
+        <div class="left-content">
+            <img class="logo" src="https://static.xx.fbcdn.net/rsrc.php/y1/r/4lCu2zih0ca.svg" alt="facebook logo">
+            <h2 class="tagline">Facebook helps you connect and share with the people in your life.</h2>
+        </div>
+
+        <!-- Right Column: Login Form -->
+        <div class="right-content">
+            <div class="login-card">
+                <form class="login-form" action="#">
+                    <input type="text" placeholder="Email address or phone number" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit" class="btn btn-login">Log In</button>
+                    <a href="#" class="forgot-link">Forgotten password?</a>
+                    <hr>
+                    <button type="button" class="btn btn-create">Create new account</button>
+                </form>
+            </div>
+            
+            <p class="create-page-link">
+                <a href="#"><b>Create a Page</b></a> for a celebrity, brand or business.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>
